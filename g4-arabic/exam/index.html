@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>المدرسة - رابعة ابتدائي لغة عربية - إيلاف كيدز (مسودة)</title>
+<meta name="theme-color" content="#7048e8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#f1ecff;color:#2b2540;font-size:18px;line-height:1.6}
+.top{background:#7048e8;color:#fff;padding:14px 16px;text-align:center}
+.top h1{margin:0;font-size:22px;font-weight:800}
+.top p{margin:2px 0 0;font-size:15px;opacity:.95}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.draft{background:#fff;border:2px dashed #7048e8;color:#5a35c8;border-radius:12px;padding:8px 12px;text-align:center;font-weight:700;margin-bottom:12px;font-size:15px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.big{display:block;width:100%;border:0;border-radius:18px;background:#7048e8;color:#fff;font-family:inherit;font-size:22px;font-weight:800;padding:16px;margin:10px 0;cursor:pointer;text-align:center;text-decoration:none}
+.big.alt{background:#2bb673}
+.big.off{background:#bbb}
+.bar{height:12px;background:#ddd4ff;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:12px;background:#7048e8;width:0}
+.meta{display:flex;justify-content:space-between;font-weight:700;color:#5a35c8}
+.qt{font-size:24px;font-weight:800;margin:10px 0}
+.opt{display:block;width:100%;border:3px solid #d4c8ff;background:#fff;border-radius:14px;font-family:inherit;font-size:22px;font-weight:800;padding:14px;margin:10px 0;cursor:pointer;color:#2b2540;text-align:right}
+.opt.sel{background:#e6dcff;border-color:#7048e8}
+.opt.good{background:#d3f5e3;border-color:#2bb673}
+.opt.bad{background:#ffd9d9;border-color:#e03131}
+.nav{display:flex;margin-top:8px}
+.nav button{flex:1;margin:0 4px}
+.score{font-size:46px;font-weight:800;text-align:center;color:#7048e8}
+.rv{border-bottom:1px solid #eee;padding:8px 0;font-size:17px}
+.rv b{color:#e03131}
+.hide{display:none}
+.foot{text-align:center;color:#8a7fb0;font-size:14px;padding:16px}
+</style>
+</head>
+<body>
+<div class="top"><h1>📝 امتحان الترم</h1><p>رابعة ابتدائي · لغة عربية · الترم الأول</p></div>
+<div class="wrap">
+<div class="draft">مسودة للمراجعة فقط - مش منشورة ومش ظاهرة في الموقع</div>
+<div id="start" class="card">
+ <h2 style="margin:0 0 6px">بنك أسئلة زي الامتحان</h2>
+ <p style="margin:0">٣٠ سؤال على الترم كله. جاوب لوحدك من غير تلميحات، وهتشوف درجتك في الآخر. تقدر تسمع كل سؤال بالصوت.</p>
+ <button class="big" id="go">ابدأ الامتحان ▶</button>
+ <a class="big alt" href="../">⬅ رجوع للدروس</a>
+</div>
+<div id="exam" class="card hide">
+ <div class="meta"><span id="cnt"></span><span id="tm">٠٠:٠٠</span></div>
+ <div class="bar"><i id="pb"></i></div>
+ <button class="big alt" id="spk">🔊 اسمع السؤال</button>
+ <div class="qt" id="qt"></div>
+ <div id="opts"></div>
+ <div class="nav"><button class="big" id="prev">السابق</button><button class="big" id="next">التالي</button></div>
+</div>
+<div id="res" class="card hide">
+ <div class="score" id="sc"></div>
+ <div id="msg" style="text-align:center;font-weight:800;font-size:22px"></div>
+ <h3>راجع إجاباتك</h3>
+ <div id="rv"></div>
+ <button class="big" id="again">امتحان جديد (ترتيب مختلف) 🔁</button>
+ <a class="big alt" href="../">⬅ رجوع للدروس</a>
+</div>
+<div class="foot">إيلاف كيدز · مسودة نسخة تجريبية</div>
+</div>
+<audio id="au" preload="none"></audio>
+<script>
+var DATA={"qs": [{"id": "a4_exam_q01", "q": "الحلم هو:", "o": ["فكرة كبيرة نريد تحقيقها", "شيء لا يتحقق", "لعبة"], "a": 0, "lt": "الاستماع: سمر", "p": 7}, {"id": "a4_exam_q02", "q": "الحلم يتحقق بـ:", "o": ["النوم", "العمل والإصرار", "التمني فقط"], "a": 1, "lt": "القراءة: صندوق الأحلام", "p": 9}, {"id": "a4_exam_q03", "q": "(كتاباً) علامة الاسم فيه:", "o": ["التاء المربوطة", "النداء", "التنوين"], "a": 2, "lt": "علامات الاسم", "p": 17}, {"id": "a4_exam_q04", "q": "لو دخلت اللام على (القمر) تصبح:", "o": ["للقمر", "اللقمر", "لالقمر"], "a": 0, "lt": "الإملاء: دخول الفاء والباء والكاف", "p": 24}, {"id": "a4_exam_q05", "q": "معنى مصرة:", "o": ["خايفة", "مصممة", "نايمة"], "a": 1, "lt": "القراءة: من أنا؟", "p": 27}, {"id": "a4_exam_q06", "q": "مثنى كلمة (كتاب):", "o": ["كتابات", "كتب", "كتابان"], "a": 2, "lt": "المفرد والمثنى والجمع", "p": 32}, {"id": "a4_exam_q07", "q": "لو دخلت الباء على (المدرسة) تصبح:", "o": ["بالمدرسة", "بمدرسة أل", "بلمدرسة"], "a": 0, "lt": "الإملاء: دخول الفاء والباء والكاف", "p": 24}, {"id": "a4_exam_q08", "q": "القصيدة بتعبر عن:", "o": ["الخوف", "حب مصر", "اللعب"], "a": 1, "lt": "النص الشعري: اسلمي يا مصر", "p": 42}, {"id": "a4_exam_q09", "q": "نادى زميله بلقب لا يحبه ده:", "o": ["تعاون", "تنمر بالفعل", "تنمر بالكلام"], "a": 2, "lt": "قصة: تصرفاتنا مع الآخرين", "p": 50}, {"id": "a4_exam_q10", "q": "جمع كلمة (مسلم):", "o": ["مسلمون", "مسالم", "مسلمة"], "a": 0, "lt": "المفرد والمثنى والجمع", "p": 32}, {"id": "a4_exam_q11", "q": "الغالي المجاني هو:", "o": ["الفلوس", "اللطف والتعاطف", "الهدايا"], "a": 1, "lt": "القراءة: الغالي المجاني", "p": 58}, {"id": "a4_exam_q12", "q": "ضمير (هي) نوعه:", "o": ["مخاطب", "متكلم", "غائب"], "a": 2, "lt": "الضمائر", "p": 63}, {"id": "a4_exam_q13", "q": "ابدأ الحديث بـ:", "o": ["مقدمة مشوقة", "السكوت", "النهاية"], "a": 0, "lt": "نتحدث ونكتب عن المواقف الطيبة", "p": 66}, {"id": "a4_exam_q14", "q": "ضد كلمة (الكرم):", "o": ["السخاء", "البخل", "العطاء"], "a": 1, "lt": "الضمائر", "p": 63}, {"id": "a4_exam_q15", "q": "في (الكتابُ مفيدٌ) الخبر:", "o": ["في", "الكتاب", "مفيد"], "a": 2, "lt": "ركنا الجملة الاسمية", "p": 78}, {"id": "a4_exam_q16", "q": "بعد المنادى في الحوار:", "o": ["فاصلة", "نقطة", "علامة تعجب"], "a": 0, "lt": "تطبيقات علامات الترقيم", "p": 80}, {"id": "a4_exam_q17", "q": "التحكم في الغضب بيحافظ على:", "o": ["الكراسي", "صداقاتنا", "الألعاب"], "a": 1, "lt": "مراجعة: فكر قليلاً تربح كثيراً", "p": 88}, {"id": "a4_exam_q18", "q": "ذاع معناها:", "o": ["نام", "اختفى", "انتشر"], "a": 2, "lt": "النص الشعري", "p": 89}, {"id": "a4_exam_q19", "q": "لما جرحنا حد:", "o": ["نعتذر", "نضحك", "نهرب"], "a": 0, "lt": "قصة: احترام مشاعر الآخرين", "p": 97}, {"id": "a4_exam_q20", "q": "الكلمة الطيبة بتبني:", "o": ["العداوة", "الصداقة والمحبة", "الخوف"], "a": 1, "lt": "قصة: الكلمة التي تغيرت", "p": 99}, {"id": "a4_exam_q21", "q": "من فوائد الأشجار:", "o": ["قلة الظل", "زيادة التلوث", "إنتاج الأكسجين"], "a": 2, "lt": "القراءة: رسالة الشجرة العجوز", "p": 105}, {"id": "a4_exam_q22", "q": "معنى نقاء:", "o": ["صفاء", "اتساخ", "ضجيج"], "a": 0, "lt": "مفردات رسالة الشجرة العجوز", "p": 107}, {"id": "a4_exam_q23", "q": "بنكتب:", "o": ["الرحمان", "الرحمن", "الرحمنا"], "a": 1, "lt": "الإملاء: حروف تُنطق ولا تُكتب", "p": 112}, {"id": "a4_exam_q24", "q": "الرسالة الشخصية بتبدأ بـ:", "o": ["التوقيع", "الخاتمة", "اسم المرسل إليه وتحية"], "a": 2, "lt": "نتحدث ونكتب عن حماية البيئة", "p": 113}, {"id": "a4_exam_q25", "q": "معنى ترشيد الاستهلاك:", "o": ["حسن الاستخدام", "الإسراف", "الشراء"], "a": 0, "lt": "القراءة: أفعال صغيرة ونتائج كبيرة", "p": 118}, {"id": "a4_exam_q26", "q": "علامة رفع جمع المذكر السالم:", "o": ["الألف", "الواو", "الفتحة"], "a": 1, "lt": "المبتدأ والخبر جمع المذكر السالم", "p": 123}, {"id": "a4_exam_q27", "q": "أنا حارس البيئة: نبدأ بـ:", "o": ["نهاية", "سكوت", "مقدمة مناسبة"], "a": 2, "lt": "تطبيقات الإملاء والتحدث والكتابة", "p": 126}, {"id": "a4_exam_q28", "q": "العاملان مخلصان: مثنى علامته:", "o": ["الألف", "الواو", "الفتحة"], "a": 0, "lt": "مراجعة الوحدة", "p": 130}, {"id": "a4_exam_q29", "q": "مرادف أساهم:", "o": ["أنام", "أشارك", "أهرب"], "a": 1, "lt": "تقييم الوحدة التالتة", "p": 138}, {"id": "a4_exam_q30", "q": "لو رأيت زميلاً يفتح حقيبة صديقه:", "o": ["أشجعه", "أضحك", "أقول له إنه تصرف غير صحيح"], "a": 2, "lt": "قصة: أحترم خصوصية زملائي", "p": 142}]};
+var AR='٠١٢٣٤٥٦٧٨٩';function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR.charAt(d)})}
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.appendChild(document.createTextNode(x));return e}
+var au=$('au'),Q=[],ans=[],i=0,t0=0,tmr=null;
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var x=a[k];a[k]=a[j];a[j]=x}return a}
+function clock(){var s=Math.floor((new Date().getTime()-t0)/1000),m=Math.floor(s/60);s=s%60;$('tm').firstChild.nodeValue=ad((m<10?'0':'')+m+':'+(s<10?'0':'')+s)}
+function start(rand){Q=rand?shuffle(DATA.qs):DATA.qs.slice();ans=[];for(var k=0;k<Q.length;k++)ans.push(null);i=0;
+ $('start').className='card hide';$('res').className='card hide';$('exam').className='card';t0=new Date().getTime();$('tm').appendChild(document.createTextNode(''));
+ if(tmr)clearInterval(tmr);tmr=setInterval(clock,1000);show()}
+function show(){au.pause();var q=Q[i];$('cnt').innerHTML='';$('cnt').appendChild(document.createTextNode('سؤال '+ad(i+1)+' من '+ad(Q.length)));
+ $('pb').style.width=Math.round((i+1)*100/Q.length)+'%';$('qt').setAttribute('dir','auto');$('qt').innerHTML='';$('qt').appendChild(document.createTextNode(q.q));
+ var o=$('opts');o.innerHTML='';
+ for(var k=0;k<q.o.length;k++){(function(k){var b=el('button','opt'+(ans[i]===k?' sel':''),q.o[k]);b.setAttribute('dir','auto');b.onclick=function(){ans[i]=k;show()};o.appendChild(b)})(k)}
+ $('prev').className='big'+(i===0?' off':'');$('next').firstChild.nodeValue=(i===Q.length-1?'إنهاء وشوف الدرجة':'التالي');
+ $('spk').firstChild.nodeValue='🔊 اسمع السؤال'}
+$('spk').onclick=function(){au.onerror=function(){$('spk').firstChild.nodeValue='الصوت لسه مش جاهز'};au.src='audio/'+Q[i].id+'.mp3';au.play()};
+$('prev').onclick=function(){if(i>0){i--;show()}};
+$('next').onclick=function(){if(i<Q.length-1){i++;show();return}
+ var un=0;for(var k=0;k<ans.length;k++)if(ans[k]===null)un++;
+ if(un>0&&!confirm('لسه في '+ad(un)+' سؤال من غير إجابة. تنهي الامتحان؟'))return;finish()};
+function finish(){au.pause();clearInterval(tmr);var r=0,rv=$('rv');rv.innerHTML='';
+ for(var k=0;k<Q.length;k++){var q=Q[k],ok=ans[k]===q.a;if(ok)r++;
+  var d=el('div','rv');d.setAttribute('dir','auto');d.appendChild(el('span','',ad(k+1)+') '+q.q+' '));
+  if(ok){d.appendChild(el('span','','✅'))}else{var b=el('b','','❌ الصح: '+q.o[q.a]);d.appendChild(b);d.appendChild(el('span','',' (راجع '+q.lt+'، صفحة '+ad(q.p)+')'))}
+  rv.appendChild(d)}
+ $('sc').innerHTML='';$('sc').appendChild(document.createTextNode(ad(r)+' / '+ad(Q.length)));
+ var p=r/Q.length;$('msg').innerHTML='';$('msg').appendChild(document.createTextNode(p>=0.9?'ممتاز! 🌟':p>=0.75?'جيد جداً 👏':p>=0.5?'كويس، راجع الأخطاء وجرّب تاني 💪':'محتاج مراجعة أكتر، ارجع للدروس واسمعها تاني 📖'));
+ $('exam').className='card hide';$('res').className='card'}
+$('go').onclick=function(){start(false)};
+$('again').onclick=function(){start(true)};
+</script>
+</body>
+</html>
