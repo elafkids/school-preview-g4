@@ -34,7 +34,7 @@ body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#f1ecff;color
 .rv b{color:#e03131}
 .hide{display:none}
 .foot{text-align:center;color:#8a7fb0;font-size:14px;padding:16px}
-</style>
+.wb{background:#faf7ff;border:2px solid #ddd4ff;border-radius:16px;padding:12px;margin:12px 0}.wh{display:inline-block;background:#7048e8;color:#fff;border-radius:10px;padding:2px 12px;font-weight:800;font-size:16px;margin-bottom:8px}.wp{background:#fff;border-radius:12px;padding:10px;font-size:20px;line-height:2;margin:6px 0}.wt{margin:6px 0;font-size:16px;color:#5a35c8}.wq{font-weight:800;margin:10px 0 4px}.wa{width:100%;font-family:inherit;font-size:19px;border:2px solid #cfc3ff;border-radius:12px;padding:10px;line-height:1.8}.wmine{background:#fff;border-radius:10px;padding:8px;margin:4px 0;white-space:pre-wrap}.wmodel{background:#e8fbf1;border-radius:10px;padding:8px;margin:4px 0;font-weight:700;color:#176b46}</style>
 </head>
 <body>
 <div class="top"><h1>📝 امتحان الترم</h1><p>رابعة ابتدائي · لغة عربية · الترم الأول</p></div>
@@ -54,6 +54,7 @@ body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#f1ecff;color
  <div id="opts"></div>
  <div class="nav"><button class="big" id="prev">السابق</button><button class="big" id="next">التالي</button></div>
 </div>
+<div id="wr" class="card hide"><h2 style="margin:0 0 6px">✍️ الجزء الكتابي</h2><p style="margin:0 0 6px">اكتب إجاباتك بنفسك زي الامتحان بالظبط. بعد ما تخلص هتشوف الإجابة النموذجية تقارن بيها، ومعلمك أو ولي أمرك يصححلك.</p><div id="wrbody"></div><button class="big" id="wdone">سلّم الإجابات وشوف الدرجة ✅</button></div>
 <div id="res" class="card hide">
  <div class="score" id="sc"></div>
  <div id="msg" style="text-align:center;font-weight:800;font-size:22px"></div>
@@ -62,6 +63,7 @@ body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#f1ecff;color
  <button class="big" id="again">امتحان جديد (ترتيب مختلف) 🔁</button>
  <a class="big alt" href="../">⬅ رجوع للدروس</a>
 </div>
+<div id="rwb" class="card hide"><h3>✍️ إجاباتك في الجزء الكتابي (قارنها بالنموذج)</h3><div id="rv2"></div></div>
 <div class="foot">إيلاف كيدز · مسودة نسخة تجريبية</div>
 </div>
 <audio id="au" preload="none"></audio>
@@ -97,6 +99,31 @@ function finish(){au.pause();clearInterval(tmr);var r=0,rv=$('rv');rv.innerHTML=
  $('exam').className='card hide';$('res').className='card'}
 $('go').onclick=function(){start(false)};
 $('again').onclick=function(){start(true)};
+
+var WR=[{"t": "ex", "title": "استخرج من الفقرة", "p": "في الصباح الباكر خرجت سلمى مع أبيها إلى الحديقة. رأت الأشجار الخضراء والزهور الجميلة، وسمعت تغريد العصافير. قالت سلمى: ما أجمل الطبيعة! فابتسم أبوها وقال: يجب أن نحافظ عليها ولا نرمي القمامة في الأرض.", "qs": [["استخرج من الفقرة اسمين.", "أي اسمين مثل: الصباح، الحديقة، الأشجار، الزهور، العصافير، الطبيعة."], ["استخرج من الفقرة فعلاً ماضياً.", "أي فعل مثل: خرجت، رأت، سمعت، قالت، ابتسم."], ["استخرج من الفقرة كلمة ضدها (القبيحة).", "الجميلة"], ["استخرج من الفقرة النصيحة التي قالها الأب.", "يجب أن نحافظ عليها ولا نرمي القمامة في الأرض."]]}, {"t": "ess", "title": "سؤال مقالي", "p": "", "qs": [["لماذا يجب أن نحافظ على الحدائق والأشجار؟ اكتب بجملتين أو ثلاث.", "لأن الأشجار تعطينا الأكسجين والظل والثمار، وتجعل المكان جميلاً ونظيفاً، وتعيش فيها الطيور. والمحافظة عليها تحمينا من التلوث."], ["اذكر ثلاث فوائد للأشجار.", "تعطينا الأكسجين، وتعطينا الظل، وتعطينا الثمار والخشب. (أي ثلاث فوائد صحيحة)"]]}, {"t": "comp", "title": "موضوع تعبير", "p": "اكتب موضوع تعبير من خمسة أسطر على الأقل عن: (يوم جميل في الحديقة).", "tips": ["ابدأ بمقدمة: أين ذهبت ومع من؟", "في العرض: ماذا رأيت وماذا فعلت؟", "اختم بخاتمة: ماذا تعلمت أو شعرت؟", "انتبه للنقطة والفاصلة وكتابة الهمزة."], "qs": [["اكتب موضوعك هنا:", "نموذج: ذهبت يوم الجمعة مع أسرتي إلى الحديقة العامة. رأيت أشجاراً عالية وزهوراً ملونة ولعبت مع أخي بالكرة. تناولنا الطعام تحت شجرة كبيرة ثم جمعنا القمامة ووضعناها في السلة. كان يوماً جميلاً وتعلمت أن النظافة واجبة علينا."]]}];
+var WL={ex:'استخرج من الفقرة',ess:'سؤال مقالي',comp:'موضوع تعبير',prob:'مسألة'};
+var WLE={ex:'Find in the paragraph',ess:'Short answer',comp:'Writing',prob:''};
+function wnum(n){return ad(n)}
+function buildW(){var c=$('wrbody');c.innerHTML='';var n=0;
+ for(var b=0;b<WR.length;b++){var B=WR[b],box=el('div','wb');var h=el('div','wh',(B.dir==='ltr'?WLE[B.t]||B.title:B.title));box.appendChild(h);
+  if(B.p){var p=el('div','wp',B.p);p.setAttribute('dir',B.dir||'rtl');box.appendChild(p)}
+  if(B.tips){var u=el('ul','wt');for(var k=0;k<B.tips.length;k++)u.appendChild(el('li','',B.tips[k]));u.setAttribute('dir',B.dir||'rtl');box.appendChild(u)}
+  for(var k=0;k<B.qs.length;k++){n++;var l=el('div','wq',(B.dir==='ltr'?String(n):wnum(n))+') '+B.qs[k][0]);l.setAttribute('dir',B.dir||'rtl');box.appendChild(l);
+   var t=document.createElement('textarea');t.className='wa';t.id='wa'+b+'_'+k;t.rows=(B.t==='comp'?8:3);t.setAttribute('dir',B.dir||'rtl');t.setAttribute('placeholder',B.dir==='ltr'?'Write your answer here':'اكتب إجابتك هنا');box.appendChild(t)}
+  c.appendChild(box)}}
+function showW(){au.pause();$('exam').className='card hide';$('wr').className='card';window.scrollTo(0,0)}
+function revW(){var rv=$('rv2');rv.innerHTML='';var n=0;
+ for(var b=0;b<WR.length;b++){var B=WR[b];
+  for(var k=0;k<B.qs.length;k++){n++;var v=$('wa'+b+'_'+k).value;var d=el('div','rv');d.setAttribute('dir',B.dir||'rtl');
+   d.appendChild(el('div','',(B.dir==='ltr'?String(n):wnum(n))+') '+B.qs[k][0]));
+   var m=el('div','wmine',(v.replace(/\s/g,'')?v:'(ما كتبتش إجابة)'));d.appendChild(m);
+   var a=el('div','wmodel',(B.dir==='ltr'?'Model answer: ':'الإجابة النموذجية: ')+B.qs[k][1]);d.appendChild(a);rv.appendChild(d)}}}
+var finish0=finish;
+finish=function(){if(!WSEEN){WSEEN=true;showW();return}finish0();revW()};
+var WSEEN=false;
+var start0=start;
+start=function(r){WSEEN=false;buildW();$('rwb').className='card hide';$('wr').className='card hide';start0(r)};
+$('wdone').onclick=function(){$('wr').className='card hide';finish0();revW();$('res').className='card';$('rwb').className='card'};
 </script>
 </body>
 </html>
